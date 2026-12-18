@@ -79,7 +79,9 @@ export async function GET(request: NextRequest) {
       .map((hit: any) => ({
         id: hit.result.id,
         title: hit.result.title,
-        artist: hit.result.primary_artist.name,
+        artist: hit.result.artist_names?.includes(" & ")
+          ? hit.result.artist_names
+          : hit.result.primary_artist.name,
         cover: hit.result.song_art_image_url,
         artistImage:
           hit.result.primary_artist.image_url ||
